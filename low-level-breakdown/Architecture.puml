@@ -1,0 +1,33 @@
+@startuml
+!define RECTANGLE class
+
+RECTANGLE "IoT Sensors" as Sensors
+RECTANGLE "Network Gateway\n(Wi-Fi/LoRaWAN/Zigbee/Cellular)" as Gateway
+RECTANGLE "IoT Platform\n(Data Aggregation & Storage)" as Platform
+RECTANGLE "Analytics Engine\n(Emission Factor Calculation)" as Analytics
+RECTANGLE "Dashboard & Reporting\n(Visualization, Alerts, Compliance)" as Dashboard
+RECTANGLE "Sustainability Team" as Team
+
+Sensors -down-> Gateway : Transmit raw data\n(e.g., kWh, liters, ppm)
+Gateway -down-> Platform : Forward data
+Platform -down-> Analytics : Aggregate & process data
+Analytics -down-> Dashboard : Send insights, metrics, alerts
+Dashboard -down-> Team : Visualize, report, notify
+
+note right of Sensors
+Types:
+- Energy Meters
+- Gas Flow Sensors
+- Water Meters
+- Air Quality Sensors
+- etc.
+end note
+
+note right of Analytics
+Calculates:
+- Direct/Indirect Emissions
+- Operational Insights
+- Automated Reports
+end note
+
+@enduml
